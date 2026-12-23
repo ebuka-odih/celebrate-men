@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.env*
+!.env.example
+.vercel
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+.data
+
+# Local working files, not part of the site
+.agent-log
+.claude
+/index.html
+/static-preview

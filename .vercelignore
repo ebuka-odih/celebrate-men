@@ -1,0 +1,8 @@
+node_modules
+.next
+.agent-log
+.claude
+.data
+/index.html
+/static-preview
+.env*
