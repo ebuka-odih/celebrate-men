@@ -93,6 +93,16 @@ const until = async (fn) => {
   assert.fail("timed out waiting");
 };
 
+test("The footer links to the brand's social accounts and hides empty ones", async () => {
+  const html = await (await fetch(BASE)).text();
+  const follow = html.slice(html.indexOf("Follow</h4>")).split("</ul>")[0];
+  const links = [...follow.matchAll(/href="(https[^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, [
+    "https://www.instagram.com/celebrate.men/", "https://www.tiktok.com/@celebratemen",
+    "https://www.youtube.com/@CelebrateMen", "https://www.facebook.com/CelebrateMenn/",
+  ]);
+});
+
 test("Every dashboard page loads for an owner", async () => {
   const headers = { cookie: `cm_session=${data.sessions.owner}` };
   for (const p of ["", "/content", "/subscribers", "/subscribers?q=reader&status=active", "/videos", "/letter", "/store", "/team", "/account"]) {

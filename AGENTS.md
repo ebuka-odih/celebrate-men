@@ -113,7 +113,7 @@ Add any of these with `vercel env add NAME production`, then deploy again. They 
 |---|---|
 | Emails: weekly letter, password reset | `RESEND_API_KEY`, `LETTER_FROM`, `LETTER_REPLY_TO` (README → Weekly letter) |
 | Contact details in letters and the privacy page | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_POSTAL_ADDRESS` |
-| Social links | `NEXT_PUBLIC_TIKTOK_URL`, `NEXT_PUBLIC_FACEBOOK_URL`, `NEXT_PUBLIC_X_URL`, `NEXT_PUBLIC_THREADS_URL` |
+| Social links (Instagram, YouTube, TikTok and Facebook are already set) | `NEXT_PUBLIC_TIKTOK_URL`, `NEXT_PUBLIC_FACEBOOK_URL`, `NEXT_PUBLIC_X_URL`, `NEXT_PUBLIC_THREADS_URL` |
 | Custom domain | `vercel domains add <domain>`, then `NEXT_PUBLIC_SITE_URL=https://<domain>` |
 | Google | `NEXT_PUBLIC_GA_ID`, `GOOGLE_SITE_VERIFICATION` |
 

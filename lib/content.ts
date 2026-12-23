@@ -1,15 +1,15 @@
 export const INSTAGRAM = "https://www.instagram.com/celebrate.men/";
 
 /*
-  Social accounts and owner details come from environment variables (see .env.example), so whoever runs
-  the site never edits this file and `git pull` stays free of conflicts. They are read at build time:
+  The brand's own accounts are the defaults. Environment variables (see .env.example) override them and hold the
+  owner's details, so whoever runs the site never edits this file and `git pull` stays free of conflicts. They are read at build time:
   redeploy after changing one. An empty social link is hidden everywhere on the site.
 */
 export const SOCIALS: { name: string; url: string }[] = [
   { name: "Instagram", url: INSTAGRAM },
-  { name: "TikTok", url: process.env.NEXT_PUBLIC_TIKTOK_URL || "" },
+  { name: "TikTok", url: process.env.NEXT_PUBLIC_TIKTOK_URL || "https://www.tiktok.com/@celebratemen" },
   { name: "YouTube", url: "https://www.youtube.com/@CelebrateMen" },
-  { name: "Facebook", url: process.env.NEXT_PUBLIC_FACEBOOK_URL || "" },
+  { name: "Facebook", url: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/CelebrateMenn/" },
   { name: "X", url: process.env.NEXT_PUBLIC_X_URL || "" },
   { name: "Threads", url: process.env.NEXT_PUBLIC_THREADS_URL || "" },
 ];

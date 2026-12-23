@@ -6,7 +6,23 @@ Website and team dashboard for Celebrate Men, built with Next.js (App Router), D
 - `/login` sign in, `/setup` first-run owner account
 - `/admin` dashboard: overview, content calendar, subscribers, gift store, team, my account
 
-**Setting this up with an AI agent?** Tell it: "Read AGENTS.md and set this site up on my Vercel account."
+## Set it up with an AI agent (start here)
+
+Paste this to your agent, for example Claude Code:
+
+```text
+Clone https://github.com/ebuka-odih/celebrate-men, read AGENTS.md, and set this site up on my Vercel account.
+```
+
+To get later updates, open your agent in the same folder and paste:
+
+```text
+Follow section C of AGENTS.md: pull the latest update, test it, and deploy it.
+```
+
+**The full agent instructions are in [AGENTS.md](AGENTS.md)**: Vercel project, database, secrets, deploy, checks, updates and fixes.
+
+You'll need a Vercel account and to be there to sign in, agree to the free Neon database, and choose your own password.
 
 ## Run it locally
 
@@ -79,7 +95,8 @@ or `.env.local` on your computer. `.env.example` lists them all.
 
 ### Social links
 
-Set `NEXT_PUBLIC_TIKTOK_URL`, `NEXT_PUBLIC_FACEBOOK_URL`, `NEXT_PUBLIC_X_URL` and `NEXT_PUBLIC_THREADS_URL`. Empty ones stay hidden.
+Instagram, YouTube, TikTok and Facebook are set. Add X and Threads with `NEXT_PUBLIC_X_URL` and `NEXT_PUBLIC_THREADS_URL`; they stay
+hidden until then. `NEXT_PUBLIC_TIKTOK_URL` and `NEXT_PUBLIC_FACEBOOK_URL` replace the built-in links.
 
 ### Google Analytics, about 5 minutes
 
