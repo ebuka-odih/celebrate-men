@@ -1,6 +1,5 @@
 "use client";
-import { useActionState, useRef, useState } from "react";
-import { subscribe } from "@/app/actions";
+import { useRef, useState } from "react";
 import { REELS, REEL_STEPS, INSTAGRAM } from "@/lib/content";
 import { ReelCover } from "./ReelCover";
 import { Arrow } from "./Icons";
@@ -96,26 +95,6 @@ export function CopyLink() {
         <a className="btn ghost" href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Share a Reel</a>
       </div>
       <p className="msg" aria-live="polite">{msg}</p>
-    </>
-  );
-}
-
-export function LetterForm() {
-  const [state, action, pending] = useActionState(subscribe, {});
-  return (
-    <>
-      <form className="form" action={action} noValidate>
-        <label className="sr" htmlFor="email">Email address</label>
-        <input className="input" id="email" name="email" type="email" placeholder="Email address" autoComplete="email" required />
-        <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
-          <label htmlFor="company">Company</label>
-          <input id="company" name="company" tabIndex={-1} autoComplete="off" />
-        </div>
-        <button className="btn" type="submit" disabled={pending}>{pending ? "Adding…" : "Get the letter"}</button>
-      </form>
-      <p className={`form-msg${state.error ? " err" : ""}`} aria-live="polite">
-        {state.error || state.message || "The week's best Reel, one lesson to keep and a free guide. Leave whenever you like."}
-      </p>
     </>
   );
 }

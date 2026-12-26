@@ -10,10 +10,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "20 December 2026";
+const UPDATED = "26 December 2026";
 
 export default function PrivacyPage() {
-  const contact = CONTACT_EMAIL ? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : <>the contact address on our Instagram profile</>;
+  const contact = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
   const analytics = !!process.env.NEXT_PUBLIC_GA_ID;
   return (
     <>
@@ -64,6 +64,10 @@ export default function PrivacyPage() {
         ) : (
           <p>The public website does not set cookies for visitors.</p>
         )}
+        <p>
+          If you sign up for the letter, or close the pop-up that offers it, your browser remembers that so we don&apos;t
+          ask again. That note stays on your device and isn&apos;t used for tracking.
+        </p>
         <p>The team dashboard uses one essential cookie to keep staff signed in. It is not used for tracking.</p>
 
         <h2>Videos and shop links</h2>

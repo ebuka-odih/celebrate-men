@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { liveSocials } from "@/lib/content";
+import { CONTACT_EMAIL, liveSocials } from "@/lib/content";
 import { Mark } from "@/components/site/Icons";
 import { CookieSettingsButton } from "@/components/site/Consent";
 
@@ -13,6 +13,7 @@ export function Footer() {
           <div>
             <Link className="mark" href="/"><Mark />Celebrate Men</Link>
             <p className="about">Short, honest stories for every stage of a man&apos;s life.</p>
+            <p className="about">Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
           </div>
           <div>
             <h4>Explore</h4>

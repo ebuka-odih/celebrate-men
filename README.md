@@ -91,7 +91,13 @@ or `.env.local` on your computer. `.env.example` lists them all.
 4. Dashboard → **The letter**: write, "Send me a test", then an owner presses "Send to N".
    Every email has an unsubscribe link and Gmail's one-click unsubscribe header. If a send stops part-way,
    "Resume sending" carries on from where it stopped without emailing anyone twice.
-5. Set `NEXT_PUBLIC_CONTACT_EMAIL` and `NEXT_PUBLIC_POSTAL_ADDRESS` (UK and US law want an address in marketing emails).
+5. Set `NEXT_PUBLIC_POSTAL_ADDRESS`; `NEXT_PUBLIC_CONTACT_EMAIL` replaces the built-in hello@celebratemen.co.uk (UK and US law want an address in marketing emails).
+
+### Leaving popup
+
+The homepage and shop offer the letter once when a visitor is about to leave: the mouse moves to the top of the window, or on a
+phone they scroll back up fast. Closing it hides it for 30 days; signing up hides it for good. These sign-ups show as "Popup"
+under Subscribers. Code: `components/site/LeavePopup.tsx`.
 
 ### Social links
 

@@ -248,3 +248,21 @@ test("Password reset: same reply for strangers, link works once, old access ends
   assert.match(login.headers.get("location"), /\/admin/);
   assert.equal(mail.length, count + 1);
 });
+
+test("Letter sign-ups are saved with where they came from", async () => {
+  await submit("/", 'name="email"', { email: "frompopup@example.test", source: "popup" });
+  await submit("/", 'name="email"', { email: "frompage@example.test" });
+  await submit("/", 'name="email"', { email: "forged@example.test", source: "<b>anything" });
+  const c = await connect(data.tokens.editor);
+  const text = JSON.stringify(await c.call("list_subscribers", {}));
+  for (const [who, source] of [["frompopup", "popup"], ["frompage", "website"], ["forged", "website"]]) {
+    assert.match(text, new RegExp(`{[^{}]*${who}@example\\.test[^{}]*"source":"${source}"`), who);
+  }
+  await c.close();
+});
+
+test("The contact email is in the footer and on the privacy page", async () => {
+  for (const p of ["/", "/shop", "/privacy"]) {
+    assert.match(await (await fetch(BASE + p)).text(), /href="mailto:hello@celebratemen\.co\.uk"/, p);
+  }
+});

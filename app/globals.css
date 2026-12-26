@@ -355,3 +355,14 @@ button { font: inherit; }
 .auth-alt { margin-top: 20px; font-size: 15px; }
 .auth-alt a { color: var(--brass2); text-underline-offset: 4px; }
 .auth-card > .form-ok { margin-top: 20px; }
+
+/* leaving popup */
+.leave { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; color: var(--ink); background: var(--panel); border: 1px solid var(--rule2); border-radius: 18px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); }
+.leave::backdrop { background: rgba(13, 3, 4, 0.72); }
+.leave-in { display: grid; gap: 14px; padding: clamp(24px, 6vw, 40px); }
+.leave h2 { font-size: clamp(36px, 9vw, 52px); font-stretch: 64%; font-weight: 900; text-transform: uppercase; }
+.leave .sub { color: var(--soft); }
+.leave .form { margin-top: 8px; }
+.leave .form-msg { margin-top: 0; }
+.leave .linklike { justify-self: start; min-height: 44px; }
+.footer .about a { color: var(--brass2); }

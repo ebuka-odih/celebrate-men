@@ -3,6 +3,7 @@ import { AFFILIATE_NOTE } from "@/lib/content";
 import { homeData } from "@/lib/server/public";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
+import { LeavePopup } from "@/components/site/LeavePopup";
 import { GiftGrid } from "@/components/site/GiftGrid";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default async function ShopPage() {
         </div>
       </main>
       <Footer />
+      <LeavePopup />
     </>
   );
 }

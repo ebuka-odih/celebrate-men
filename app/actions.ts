@@ -23,7 +23,7 @@ export async function subscribe(_: FormState, fd: FormData): Promise<FormState> 
         await db.update(schema.subscribers).set({ status: "active" }).where(eq(schema.subscribers.id, existing.id));
       }
     } else {
-      await db.insert(schema.subscribers).values({ email, source: "website" });
+      await db.insert(schema.subscribers).values({ email, source: str(fd, "source") === "popup" ? "popup" : "website" });
     }
     // Same reply either way, so the form can't be used to check who is subscribed.
     return { ok: true, message: "You're on the list. The first letter arrives on Sunday." };

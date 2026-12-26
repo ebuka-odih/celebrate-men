@@ -6,7 +6,9 @@ import { GiftGrid } from "@/components/site/GiftGrid";
 import Link from "next/link";
 import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
-import { Anatomy, ReelRail, CopyLink, LetterForm } from "@/components/site/Interactive";
+import { Anatomy, ReelRail, CopyLink } from "@/components/site/Interactive";
+import { LetterForm } from "@/components/site/LetterForm";
+import { LeavePopup } from "@/components/site/LeavePopup";
 import { ProductIcon } from "@/components/site/Icons";
 import { Footer } from "@/components/site/Footer";
 
@@ -196,6 +198,7 @@ export default async function Home() {
       </main>
 
       <Footer />
+      <LeavePopup />
     </>
   );
 }
