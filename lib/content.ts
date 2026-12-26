@@ -21,6 +21,10 @@ export const CHANNELS = [
   { id: "glowtruth", name: "GlowTruth", url: "https://www.youtube.com/@GlowTruth", blurb: "Hard truths, told kindly, to help you grow." },
 ] as const;
 
+/* Shown wherever products are listed. Amazon requires its partners to use the first sentence word for word. */
+export const AFFILIATE_NOTE =
+  "As an Amazon Associate I earn from qualifying purchases. We may also earn a small commission from other stores, at no extra cost to you.";
+
 /* Shown on the privacy page and in the letter footer. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
 export const POSTAL_ADDRESS = process.env.NEXT_PUBLIC_POSTAL_ADDRESS || "";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CHAPTERS, CHANNELS, PRODUCTS, FAQ } from "@/lib/content";
+import { AFFILIATE_NOTE, CHAPTERS, CHANNELS, PRODUCTS, FAQ } from "@/lib/content";
 import { homeData } from "@/lib/server/public";
 import { VideoCard } from "@/components/site/Videos";
 import { GiftGrid } from "@/components/site/GiftGrid";
@@ -149,7 +149,7 @@ export default async function Home() {
               <div>
                 <GiftGrid products={products.slice(0, 8)} />
                 {products.length > 8 && <p className="shop-more"><Link className="btn ghost" href="/shop">See all {products.length} gifts</Link></p>}
-                <p className="note disclose">We may earn a small commission when you buy through these links, at no extra cost to you.</p>
+                <p className="note disclose">{AFFILIATE_NOTE}</p>
               </div>
             ) : (
               <div className="items">

@@ -182,7 +182,9 @@ test("MCP changes Reels, videos and the store, and the website shows it", async 
   assert.ok(shop.includes(`/go/${p.id}`) && shop.includes("Buy on Amazon"));
   const buy = await fetch(`${BASE}/go/${p.id}`, { redirect: "manual" });
   assert.deepEqual([buy.status, buy.headers.get("location")], [302, "https://www.amazon.com/dp/B000000000"]);
-  assert.ok((await (await fetch(BASE)).text()).includes("Test video title"));
+  const home = await (await fetch(BASE)).text();
+  assert.ok(home.includes("Test video title"));
+  for (const html of [shop, home]) assert.ok(html.includes("As an Amazon Associate I earn from qualifying purchases."));
 
   const o = await c.call("get_overview");
   assert.ok(o.recentActivity.some((a) => a.action === "Published a store item (via Claude)"));

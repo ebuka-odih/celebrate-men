@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AFFILIATE_NOTE } from "@/lib/content";
 import { homeData } from "@/lib/server/public";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
@@ -23,7 +24,7 @@ export default async function ShopPage() {
             <p>Chosen for the men in your life. Each link opens the store, where you buy as normal.</p>
           </div>
           {products.length > 0 ? <GiftGrid products={products} /> : <p className="note">The first gifts are on their way. Check back soon.</p>}
-          <p className="note disclose">We may earn a small commission when you buy through these links, at no extra cost to you.</p>
+          <p className="note disclose">{AFFILIATE_NOTE}</p>
         </div>
       </main>
       <Footer />
