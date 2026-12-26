@@ -103,6 +103,13 @@ test("The footer links to the brand's social accounts and hides empty ones", asy
   ]);
 });
 
+test("The homepage phone shows no made-up like or comment counts", async () => {
+  const html = await (await fetch(BASE)).text();
+  const ui = html.match(/<div class="ui"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(ui, "phone buttons not found");
+  assert.deepEqual([...ui.matchAll(/<\/i>([^<]*)<\/span>/g)].map((m) => m[1]), ["Like", "Save", "Send"]);
+});
+
 test("Every dashboard page loads for an owner", async () => {
   const headers = { cookie: `cm_session=${data.sessions.owner}` };
   for (const p of ["", "/content", "/subscribers", "/subscribers?q=reader&status=active", "/videos", "/letter", "/store", "/team", "/account"]) {

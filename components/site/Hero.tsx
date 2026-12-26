@@ -62,8 +62,8 @@ export function Hero() {
                 <ReelCover reel={reel} phone />
               </div>
               <div className="ui" aria-hidden="true">
-                <span><i />12k</span>
-                <span><i />840</span>
+                <span><i />Like</span>
+                <span><i />Save</span>
                 <span><i />Send</span>
               </div>
             </div>
