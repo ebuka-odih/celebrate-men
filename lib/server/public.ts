@@ -13,7 +13,7 @@ export async function homeData(): Promise<{ videos: Video[]; products: Product[]
     const db = await getDb();
     const [videos, products] = await Promise.all([
       db.select().from(schema.videos).orderBy(desc(schema.videos.createdAt)).limit(60),
-      db.select().from(schema.products).where(eq(schema.products.status, "live")).orderBy(desc(schema.products.createdAt)).limit(24),
+      db.select().from(schema.products).where(eq(schema.products.status, "live")).orderBy(desc(schema.products.createdAt)).limit(200),
     ]);
     return { videos, products };
   } catch (e) {

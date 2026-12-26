@@ -5,12 +5,12 @@ import { INSTAGRAM } from "@/lib/content";
 import { Mark } from "./Icons";
 
 const LINKS = [
-  { href: "#chapters", label: "Life chapters", note: "18 to 60" },
-  { href: "#anatomy", label: "How a Reel works", note: "35 seconds" },
-  { href: "#reels", label: "Reels", note: "Mon, Wed, Fri" },
-  { href: "#watch", label: "Watch", note: "YouTube" },
-  { href: "#store", label: "Gift shop", note: "Amazon, Walmart" },
-  { href: "#letter", label: "The letter", note: "Weekly" },
+  { href: "/#chapters", label: "Life chapters", note: "18 to 60" },
+  { href: "/#anatomy", label: "How a Reel works", note: "35 seconds" },
+  { href: "/#reels", label: "Reels", note: "Mon, Wed, Fri" },
+  { href: "/#watch", label: "Watch", note: "YouTube" },
+  { href: "/shop", label: "Shop", note: "Gifts on Amazon" },
+  { href: "/#letter", label: "The letter", note: "Weekly" },
 ];
 
 export function Nav() {
@@ -32,7 +32,7 @@ export function Nav() {
             Celebrate Men
           </Link>
           <nav className="links" aria-label="Main">
-            {LINKS.slice(0, 4).map((l) => (
+            {LINKS.slice(0, 5).map((l) => (
               <a key={l.href} href={l.href}>{l.label}</a>
             ))}
           </nav>

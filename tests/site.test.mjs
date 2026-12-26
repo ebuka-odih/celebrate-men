@@ -110,6 +110,15 @@ test("The homepage phone shows no made-up like or comment counts", async () => {
   assert.deepEqual([...ui.matchAll(/<\/i>([^<]*)<\/span>/g)].map((m) => m[1]), ["Like", "Save", "Send"]);
 });
 
+test("Shop is in the menu on the homepage and the shop page", async () => {
+  for (const p of ["/", "/shop"]) {
+    const html = await (await fetch(BASE + p)).text();
+    const menu = html.match(/<nav class="links"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    assert.match(menu, /<a href="\/shop">Shop<\/a>/, p);
+    assert.match(menu, /href="\/#reels"/, p); // section links must also work from the shop page
+  }
+});
+
 test("Every dashboard page loads for an owner", async () => {
   const headers = { cookie: `cm_session=${data.sessions.owner}` };
   for (const p of ["", "/content", "/subscribers", "/subscribers?q=reader&status=active", "/videos", "/letter", "/store", "/team", "/account"]) {
@@ -170,6 +179,9 @@ test("MCP changes Reels, videos and the store, and the website shows it", async 
   assert.equal((await c.call("update_product", { id: p.id, price: "$19.99" })).url, "https://www.amazon.com/dp/B000000000");
   const shop = await (await fetch(`${BASE}/shop`)).text();
   assert.ok(shop.includes("Test leather journal") && shop.includes("$19.99"));
+  assert.ok(shop.includes(`/go/${p.id}`) && shop.includes("Buy on Amazon"));
+  const buy = await fetch(`${BASE}/go/${p.id}`, { redirect: "manual" });
+  assert.deepEqual([buy.status, buy.headers.get("location")], [302, "https://www.amazon.com/dp/B000000000"]);
   assert.ok((await (await fetch(BASE)).text()).includes("Test video title"));
 
   const o = await c.call("get_overview");

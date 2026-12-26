@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { homeData } from "@/lib/server/public";
-import { Mark } from "@/components/site/Icons";
+import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { GiftGrid } from "@/components/site/GiftGrid";
 
@@ -16,7 +15,7 @@ export default async function ShopPage() {
   const { products } = await homeData();
   return (
     <>
-      <header className="page-top"><Link className="mark" href="/"><Mark />Celebrate Men</Link></header>
+      <Nav />
       <main className="band">
         <div className="wrap">
           <div className="sec-head">
