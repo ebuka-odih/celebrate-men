@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { seed } from "./seed.mjs";
+import { PASSWORD, seed } from "./seed.mjs";
 
 const PORT = 3299;
 const BASE = `http://localhost:${PORT}`;
@@ -265,4 +265,26 @@ test("The contact email is in the footer and on the privacy page", async () => {
   for (const p of ["/", "/shop", "/privacy"]) {
     assert.match(await (await fetch(BASE + p)).text(), /href="mailto:hello@celebratemen\.co\.uk"/, p);
   }
+});
+
+test("The homepage and shop carry the \"Tell him\" message", async () => {
+  const home = await (await fetch(BASE)).text();
+  assert.match(home, /<h1>He did more than anyone said\. Tell him\.<\/h1>/);
+  assert.match(home, /<meta property="og:description" content="He did more than anyone said\. Tell him\."/);
+  assert.match(home, /A gift is one way to tell him/);
+  assert.match(await (await fetch(`${BASE}/shop`)).text(), /<h2>He did more than anyone said\. Tell him\.<\/h2>/);
+});
+
+test("The shop question counts real answers and the dashboard shows the totals", async () => {
+  // Its own session: the password reset test above signs the seeded owner out.
+  const login = await submit("/login", 'name="password"', { email: "editor@example.test", password: PASSWORD });
+  const cookie = login.headers.get("set-cookie").split(";")[0];
+  const total = async (name) =>
+    (await (await fetch(`${BASE}/admin/store`, { headers: { cookie } })).text()).match(new RegExp(`<td>${name}</td><td class="num">(\\d+)</td>`))?.[1];
+  assert.equal(await total("A book about him"), "0");
+  for (const idea of ["book", "book", "drawing"]) {
+    assert.match(await (await submit("/shop", 'name="idea"', { idea })).text(), /That helps us choose/);
+  }
+  assert.match(await (await submit("/shop", 'name="idea"', { idea: "made-up" })).text(), /Choose one of the options/);
+  assert.deepEqual([await total("A book about him"), await total("A drawing of him"), await total("A shirt")], ["2", "1", "0"]);
 });

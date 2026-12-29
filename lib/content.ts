@@ -124,10 +124,18 @@ export const PRODUCTS = [
   { name: "Milestones", text: "Birthdays, Father's Day and new chapters.", tag: "Coming soon", icon: "date" },
 ] as const;
 
+/* The shop page's question: which of these would you buy? Answers are counted by id, so keep an id once it is live. */
+export const SHOP_IDEAS = [
+  { id: "book", name: "A book about him" },
+  { id: "drawing", name: "A drawing of him" },
+  { id: "shirt", name: "A shirt" },
+  { id: "sculpture", name: "A sculpture" },
+] as const;
+
 export const FAQ = [
   {
     q: "Who is Celebrate Men for?",
-    a: "Men from 18 to 60, and the people who love them. Each Reel speaks to one stage of life, so you can find the one meant for you, or for him.",
+    a: "Anyone who loves a good man and hasn't told him lately, and the men themselves. Each Reel speaks to one stage of life, from 18 to 60, so you can find the one meant for him, or for you.",
   },
   {
     q: "When do new Reels come out?",

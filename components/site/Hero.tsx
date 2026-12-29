@@ -42,9 +42,9 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-grid">
           <div>
-            <h1>For the men who carry it quietly</h1>
+            <h1>He did more than anyone said. Tell him.</h1>
             <p className="lede">
-              Short, honest stories about the lessons men learn the hard way, told for the stage of life you are in.
+              Short, honest stories about good men, for the people who love them. Watch one, then tell him while he can hear it.
             </p>
             <div className="ctas">
               <a className="btn" href="#reels">Watch the Reels</a>

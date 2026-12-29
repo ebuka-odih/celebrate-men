@@ -115,3 +115,10 @@ export async function listProducts() {
   const db = await getDb();
   return db.select().from(schema.products).orderBy(desc(schema.products.createdAt));
 }
+
+/** Answers to the shop page's question, by idea id. */
+export async function shopIdeaVotes(): Promise<Record<string, number>> {
+  const db = await getDb();
+  const rows = await db.select().from(schema.shopVotes);
+  return Object.fromEntries(rows.map((r) => [r.idea, r.votes]));
+}

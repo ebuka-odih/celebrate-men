@@ -1,14 +1,15 @@
 import { can, requireUser } from "@/lib/server/auth";
-import { listProducts } from "@/lib/server/queries";
+import { listProducts, shopIdeaVotes } from "@/lib/server/queries";
 import { ActionButton, AddProductDialog, EditProductDialog } from "@/components/admin/Forms";
 import { saveProduct, setProductStatus, deleteProduct } from "./actions";
 import { STATUS_LABEL, chapterOf } from "@/lib/format";
+import { SHOP_IDEAS } from "@/lib/content";
 import { retailer } from "@/lib/media";
 
 export default async function StorePage() {
   const user = await requireUser();
   const editor = can(user, "editor");
-  const items = await listProducts();
+  const [items, votes] = await Promise.all([listProducts(), shopIdeaVotes()]);
   const live = items.filter((p) => p.status === "live").length;
 
   return (
@@ -70,6 +71,21 @@ export default async function StorePage() {
         )}
       </section>
       <p className="muted" style={{ marginTop: 14 }}>Published items appear in the shop on the website. Clicks count each time someone follows a Buy link.</p>
+
+      <section className="panel" style={{ marginTop: 24 }}>
+        <h2>Which would you buy for him?</h2>
+        <p className="muted">Answers from the shop page. One tap each, so treat them as a hint, not sales.</p>
+        <div className="tbl-wrap">
+          <table>
+            <thead><tr><th>Idea</th><th className="num">Answers</th></tr></thead>
+            <tbody>
+              {SHOP_IDEAS.map((i) => (
+                <tr key={i.id}><td>{i.name}</td><td className="num">{(votes[i.id] ?? 0).toLocaleString("en-GB")}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
     </>
   );
 }

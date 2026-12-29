@@ -36,13 +36,13 @@ export default async function Home() {
 
         <section className="band">
           <div className="wrap why">
-            <h2 className="h2">Most men were taught to hold it in</h2>
+            <h2 className="h2">What did he do that nobody thanked him for?</h2>
             <div className="body">
               <p>
-                Work, provide, protect, and say nothing about the cost. Celebrate Men exists to say the quiet part out loud:{" "}
-                <strong>the lessons that usually arrive too late</strong>, told plainly, in thirty-five seconds, by someone who has been there.
+                The lifts. The boiler. The early alarm. He never mentioned it, so maybe nobody else did. Celebrate Men exists to say it out loud:{" "}
+                <strong>look what he did</strong>, told plainly, in thirty-five seconds.
               </p>
-              <p>No lectures and no shouting. One true story, one turn, and one line worth keeping. Then you send it to the man who needs it.</p>
+              <p>No lectures and no shouting. One small true thing at a time, and one line worth keeping. Then you tell him.</p>
               <div className="pull">
                 <div><b>1</b><span>lesson per Reel</span></div>
                 <div><b>3</b><span>voices: brother, peer, elder</span></div>
@@ -131,9 +131,9 @@ export default async function Home() {
 
         <section className="band pass">
           <div className="wrap grid">
-            <h2>Send this to the man who needs it</h2>
+            <h2>Tell him while he can hear it</h2>
             <div>
-              <p>Most men won&apos;t ask. A brother, a father, a friend who has gone quiet: one message can open the door.</p>
+              <p>A father, a husband, a brother, a friend. Think of one small thing he did, then send him this and say thank you.</p>
               <CopyLink />
             </div>
           </div>
@@ -142,9 +142,9 @@ export default async function Home() {
         <section className="band" id="store">
           <div className="wrap store">
             <div>
-              <h2 className="h2">Gifts that say what he won&apos;t</h2>
+              <h2 className="h2">A gift is one way to tell him</h2>
               <p style={{ color: "var(--soft)", marginTop: 16, maxWidth: "34ch", fontSize: 18 }}>
-                Free guides and chosen gifts for the men in your life, for the moments that matter.
+                Free guides and chosen gifts for the man you want to thank.
               </p>
             </div>
             {products.length > 0 ? (
@@ -188,7 +188,7 @@ export default async function Home() {
           <div className="wrap grid">
             <div>
               <h2 className="h2">One honest letter a week</h2>
-              <p className="sub">Written for men, and for the people who love them.</p>
+              <p className="sub">For everyone who loves a good man, and for him too.</p>
             </div>
             <div>
               <LetterForm />

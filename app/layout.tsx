@@ -7,10 +7,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: "Celebrate Men",
   description:
-    "Short, honest stories for every stage of a man's life: The Beginning, The Weight and The Reckoning.",
+    "He did more than anyone said. Tell him. Short, honest stories about good men, for the people who love them.",
   openGraph: {
     title: "Celebrate Men",
-    description: "For the men who carry it quietly.",
+    description: "He did more than anyone said. Tell him.",
     type: "website",
     siteName: "Celebrate Men",
   },
