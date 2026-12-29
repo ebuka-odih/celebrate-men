@@ -298,5 +298,12 @@ test("The shop question counts real answers and the dashboard shows the totals",
     assert.match(await (await submit("/shop", 'name="idea"', { idea })).text(), /That helps us choose/);
   }
   assert.match(await (await submit("/shop", 'name="idea"', { idea: "made-up" })).text(), /Choose one of the options/);
+  const c = await connect(data.tokens.editor);
+  await c.call("add_product", { name: "Gift with no picture" });
+  await c.close();
+  const store = await (await fetch(`${BASE}/admin/store`, { headers: { cookie } })).text();
+  assert.match(store, /Gift with no picture<\/b><small>[^<]*No photo/);
+  const withPhoto = store.match(/Test leather journal<\/a><\/b><small>([^<]*)/)?.[1];
+  assert.ok(withPhoto && !withPhoto.includes("No photo"), `items with a photo are not marked: ${withPhoto}`);
   assert.deepEqual([await total("A book about him"), await total("A drawing of him"), await total("A shirt")], ["2", "1", "0"]);
 });

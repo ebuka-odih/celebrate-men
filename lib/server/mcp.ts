@@ -55,7 +55,7 @@ const productFields = {
   url: z.string().describe("Amazon, Walmart or other product page, or a guide download. https:// link"),
   chapter: z.union([z.enum(CHAPTER_IDS), z.literal("")]).describe("Empty for any chapter"),
   price: z.string().describe('Shown as written, e.g. "$24.99"'),
-  imageUrl: z.string().describe("https:// link to a product photo the owner may show. Never an image copied from Amazon: its partner rules forbid it"),
+  imageUrl: z.string().describe("https:// link to a product photo, shown on the shop card. The photo is linked, not stored"),
 };
 const optional = <T extends Record<string, z.ZodType>>(shape: T) =>
   Object.fromEntries(Object.entries(shape).map(([k, v]) => [k, v.optional()])) as { [K in keyof T]: z.ZodOptional<T[K]> };

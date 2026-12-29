@@ -222,6 +222,8 @@ export type ProductFormItem = {
 
 export function ProductForm({ action, item, onDone }: { action: Action; item?: ProductFormItem; onDone?: () => void }) {
   const [state, run, pending] = useActionState(action, {});
+  const [photo, setPhoto] = useState(item?.imageUrl ?? "");
+  const [broken, setBroken] = useState(false);
   useEffect(() => { if (state.ok && onDone) onDone(); }, [state, onDone]);
   return (
     <form action={run} className="stack-form">
@@ -257,9 +259,13 @@ export function ProductForm({ action, item, onDone }: { action: Action; item?: P
           <input id="p-price" name="price" defaultValue={item?.price ?? ""} maxLength={30} placeholder="$24.99" />
         </div>
         <div className="field">
-          <label htmlFor="p-img">Image link (optional)</label>
-          <input id="p-img" name="imageUrl" type="url" defaultValue={item?.imageUrl ?? ""} placeholder="https://…jpg" />
-          <small>Use a photo you have permission to show. Don&apos;t copy photos from Amazon: its partner rules don&apos;t allow it.</small>
+          <label htmlFor="p-img">Photo link</label>
+          <input id="p-img" name="imageUrl" type="url" value={photo} onChange={(e) => { setPhoto(e.target.value.trim()); setBroken(false); }} placeholder="https://…jpg" />
+          <small>Shown on the shop card. Right-click the product photo → Copy image address. The photo stays on the store&apos;s site; we only link to it.</small>
+          {/^https?:\/\//.test(photo) && (broken
+            ? <small className="photo-bad" role="alert">No photo loads from that link. Copy the address of the photo, not the page.</small>
+            // eslint-disable-next-line @next/next/no-img-element
+            : <img className="photo-preview" src={photo} alt="Photo preview" onError={() => setBroken(true)} />)}
         </div>
       </div>
       <div className="field">

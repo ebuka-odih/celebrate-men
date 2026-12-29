@@ -45,7 +45,7 @@ export default async function StorePage() {
                     <tr key={p.id}>
                       <td className="who">
                         <b>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a> : p.name}</b>
-                        <small>{[p.kind, retailer(p.url), p.price].filter(Boolean).join(" · ")}{p.description ? `. ${p.description}` : ""}</small>
+                        <small>{[p.kind, retailer(p.url), p.price, p.kind !== "Free guide" && !p.imageUrl && "No photo"].filter(Boolean).join(" · ")}{p.description ? `. ${p.description}` : ""}</small>
                       </td>
                       <td className="hide-sm">{ch ? <span className="ch-dot" style={{ ["--c" as string]: ch.colour }}>{ch.name}</span> : "Any"}</td>
                       <td className="num">{p.clicks.toLocaleString("en-GB")}</td>
