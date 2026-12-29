@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const UPDATED = "26 December 2026";
+const UPDATED = "29 December 2026";
 
 export default function PrivacyPage() {
   const contact = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
@@ -31,7 +31,8 @@ export default function PrivacyPage() {
         <h2>What we collect</h2>
         <ul>
           <li><b>Your email address</b>, if you sign up for the weekly letter. We use it only to send the letter.</li>
-          <li><b>Basic technical data</b> (IP address, browser) in our hosting logs, kept for security and to stop abuse of the sign-up form.</li>
+          <li><b>Basic technical data</b> (IP address, browser) in our hosting logs, kept for security and to stop abuse of the forms on this site.</li>
+          <li><b>Your answer to the shop question</b>, if you give one. We only add one to a total, and don&apos;t record who answered.</li>
           {analytics && <li><b>Analytics data</b>, only if you accept cookies: which pages you visit and roughly where from. See &ldquo;Cookies&rdquo; below.</li>}
         </ul>
         <p>We never sell your data and never share your email address with advertisers.</p>
@@ -65,7 +66,7 @@ export default function PrivacyPage() {
           <p>The public website does not set cookies for visitors.</p>
         )}
         <p>
-          If you sign up for the letter, or close the pop-up that offers it, your browser remembers that so we don&apos;t
+          If you sign up for the letter, close the pop-up that offers it, or answer the shop question, your browser remembers that so we don&apos;t
           ask again. That note stays on your device and isn&apos;t used for tracking.
         </p>
         <p>The team dashboard uses one essential cookie to keep staff signed in. It is not used for tracking.</p>

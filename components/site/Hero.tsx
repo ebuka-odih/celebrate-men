@@ -42,13 +42,13 @@ export function Hero() {
       <div className="wrap">
         <div className="hero-grid">
           <div>
-            <h1>For the men who carry it quietly</h1>
+            <h1>He did more than anyone said. Tell him.</h1>
             <p className="lede">
-              Short, honest stories about the lessons men learn the hard way, told for the stage of life you are in.
+              Short, honest stories about good men, for the people who love them. Watch one, then tell him while he can hear it.
             </p>
             <div className="ctas">
               <a className="btn" href="#reels">Watch the Reels</a>
-              <a className="btn ghost" href="#chapters">Find your chapter</a>
+              <a className="btn ghost" href="#chapters">Find his chapter</a>
             </div>
             <div className="proof">
               <div><b>3 Reels</b>every week</div>
@@ -72,8 +72,8 @@ export function Hero() {
 
         <div className="tape-block">
           <div className="tape-head">
-            <h2>Where are you on the tape?</h2>
-            <p>Drag the marker to your age, or use the arrow keys.</p>
+            <h2>Where is he on the tape?</h2>
+            <p>Drag the marker to his age, or use the arrow keys.</p>
           </div>
           <div className="tape">
             <div className="bands">
@@ -93,7 +93,7 @@ export function Hero() {
             <div className="marker" style={{ left: `${pct(age)}%` }}>
               <b>{age === 60 ? "60+" : age}</b>
             </div>
-            <label className="sr" htmlFor="age">Your age</label>
+            <label className="sr" htmlFor="age">His age</label>
             <input
               id="age"
               type="range"
@@ -108,7 +108,7 @@ export function Hero() {
           <div className="readout" aria-live="polite">
             <div>
               <h3>{ch.name}</h3>
-              <p className="meta">{ch.day}s at 8am UK, in the voice of {ch.voice}</p>
+              <p className="meta">Ages {ch.from} to {ch.to}</p>
             </div>
             <div className="quote">
               <p className="line">{ch.lines[age % ch.lines.length]}</p>

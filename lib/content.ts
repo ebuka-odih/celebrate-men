@@ -17,7 +17,7 @@ export const liveSocials = () => SOCIALS.filter((s) => s.url);
 
 /* YouTube channels shown in the videos section. Videos themselves are added in /admin/videos. */
 export const CHANNELS = [
-  { id: "celebratemen", name: "Celebrate Men", url: "https://www.youtube.com/@CelebrateMen", blurb: "Life lessons for every chapter of a man's life." },
+  { id: "celebratemen", name: "Celebrate Men", url: "https://www.youtube.com/@CelebrateMen", blurb: "Short stories about good men, and the people who should tell them." },
   { id: "glowtruth", name: "GlowTruth", url: "https://www.youtube.com/@GlowTruth", blurb: "Hard truths, told kindly, to help you grow." },
 ] as const;
 
@@ -29,13 +29,18 @@ export const AFFILIATE_NOTE =
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@celebratemen.co.uk";
 export const POSTAL_ADDRESS = process.env.NEXT_PUBLIC_POSTAL_ADDRESS || "";
 
+/* The week's three Reels, each at 8am UK. Chapters are the ages a story is about, not the day it goes out. */
+export const SLOTS = [
+  { day: "Monday", name: "Tell him", text: "For the people who love him", colour: "#efd9a7" },
+  { day: "Wednesday", name: "Good men", text: "Family moments, warm and positive", colour: "#c9a35b" },
+  { day: "Friday", name: "For him", text: "For the man himself. Send it to him", colour: "#d4806a" },
+];
+
 export type Chapter = {
   id: "beginning" | "weight" | "reckoning";
   name: string;
   from: number;
   to: number;
-  day: string;
-  voice: string;
   colour: string;
   summary: string;
   themes: string[];
@@ -48,16 +53,14 @@ export const CHAPTERS: Chapter[] = [
     name: "The Beginning",
     from: 18,
     to: 30,
-    day: "Monday",
-    voice: "a big brother",
     colour: "#efd9a7",
     summary:
-      "Finding your feet. Money, purpose, love, friends, and the habits that decide the man you become.",
+      "He is finding his feet: first job, first rent, first real knocks. He won't say how hard he is trying, so tell him you can see it.",
     themes: ["Habits", "Money", "Friendship", "First love"],
     lines: [
-      "Nobody is coming to save you. Good.",
-      "Your habits are your future, early.",
-      "Pick friends who make you better.",
+      "He is trying harder than he lets on.",
+      "Tell him you're proud. Don't wait for a reason.",
+      "He'll remember who believed in him first.",
     ],
   },
   {
@@ -65,16 +68,14 @@ export const CHAPTERS: Chapter[] = [
     name: "The Weight",
     from: 30,
     to: 45,
-    day: "Wednesday",
-    voice: "a peer",
     colour: "#c9a35b",
     summary:
-      "Career, family and responsibility all at once. The quiet pressure most men carry, and how to carry it well.",
+      "Career, family and responsibility all at once. He shows his love in small things, and hardly anyone thanks him for them.",
     themes: ["Fatherhood", "Work", "Marriage", "Burnout"],
     lines: [
-      "Tired is not the same as weak.",
-      "Provide, and be there too.",
-      "Ask for help before you need it.",
+      "He checked the door twice. That was love.",
+      "He walks in tired, and he's Dad again.",
+      "Thank him for one small thing today.",
     ],
   },
   {
@@ -82,16 +83,14 @@ export const CHAPTERS: Chapter[] = [
     name: "The Reckoning",
     from: 45,
     to: 60,
-    day: "Friday",
-    voice: "an elder",
     colour: "#d4806a",
     summary:
-      "Looking back with honesty and forward with intent. Health, legacy, regret and repair.",
+      "Years of lifts, early alarms and fixed boilers are behind him. Ask him about them while he can tell you.",
     themes: ["Legacy", "Health", "Repair", "Letting go"],
     lines: [
-      "It is not too late to repair it.",
-      "Call him before it is too late.",
-      "Your body keeps the score now.",
+      "He never counted the lifts. So you count.",
+      "Ask him what it cost. Write it down.",
+      "Tell him while he can hear it.",
     ],
   },
 ];
@@ -101,18 +100,19 @@ export const chapterForAge = (age: number) =>
 
 export type Reel = { chapter: 0 | 1 | 2; before: string; key: string; after: string; sendTo: string };
 
+/* Each cover speaks to him, so sending it is how someone tells him. */
 export const REELS: Reel[] = [
-  { chapter: 0, before: "Nobody is", key: "coming", after: "to save you", sendTo: "your little brother" },
-  { chapter: 1, before: "Tired is not the same as", key: "weak", after: "", sendTo: "a friend who never complains" },
-  { chapter: 2, before: "Call him", key: "before", after: "it is too late", sendTo: "your dad" },
-  { chapter: 0, before: "Your", key: "habits", after: "are your future", sendTo: "someone starting over" },
-  { chapter: 1, before: "Provide, and", key: "be there", after: "too", sendTo: "a new father" },
-  { chapter: 2, before: "It is not", key: "too late", after: "to repair", sendTo: "the man you look up to" },
+  { chapter: 0, before: "Nobody said it. We are", key: "proud", after: "of you", sendTo: "your little brother" },
+  { chapter: 1, before: "You checked the", key: "door", after: "twice. We noticed", sendTo: "your husband" },
+  { chapter: 2, before: "A thousand", key: "lifts", after: "and you never counted", sendTo: "your dad" },
+  { chapter: 0, before: "You", key: "kept going", after: "when it was hard", sendTo: "a friend starting over" },
+  { chapter: 1, before: "First year as a", key: "dad.", after: "Well done", sendTo: "a new father" },
+  { chapter: 2, before: "You", key: "stepped in", after: "when you didn't have to", sendTo: "the man who raised you" },
 ];
 
 export const REEL_STEPS = [
   { t: "0–3s", name: "The hook", text: "A line that stops the scroll, spoken and on screen from the first frame." },
-  { t: "3–10s", name: "The truth", text: "The lesson, said plainly, before anything else." },
+  { t: "3–10s", name: "The truth", text: "What he did, said plainly, before anything else." },
   { t: "10–22s", name: "The story", text: "A small, real moment from a man's life that proves it." },
   { t: "22–28s", name: "The turn", text: "What changes when you see it differently." },
   { t: "28–35s", name: "The line", text: "One sentence worth keeping, and a name to send it to." },
@@ -124,14 +124,22 @@ export const PRODUCTS = [
   { name: "Milestones", text: "Birthdays, Father's Day and new chapters.", tag: "Coming soon", icon: "date" },
 ] as const;
 
+/* The shop page's question: which of these would you buy? Answers are counted by id, so keep an id once it is live. */
+export const SHOP_IDEAS = [
+  { id: "book", name: "A book about him" },
+  { id: "drawing", name: "A drawing of him" },
+  { id: "shirt", name: "A shirt" },
+  { id: "sculpture", name: "A sculpture" },
+] as const;
+
 export const FAQ = [
   {
     q: "Who is Celebrate Men for?",
-    a: "Men from 18 to 60, and the people who love them. Each Reel speaks to one stage of life, so you can find the one meant for you, or for him.",
+    a: "Anyone who loves a good man and hasn't told him lately, and the men themselves. The stories follow men from 18 to 60, so you can find the one meant for him, or for you.",
   },
   {
     q: "When do new Reels come out?",
-    a: "Monday, Wednesday and Friday at 8am UK time on Instagram, one for each life chapter.",
+    a: "Monday, Wednesday and Friday at 8am UK time on Instagram. Monday is for the people who love him, Wednesday is about good men, and Friday is for the man himself.",
   },
   {
     q: "Is this therapy or medical advice?",

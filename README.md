@@ -75,7 +75,8 @@ checks, and pulling later updates.
 ## Videos and gift shop
 
 - **Videos:** Dashboard → Videos → paste a YouTube or Shorts link, pick Celebrate Men or GlowTruth. The newest 6 per channel show in the homepage "Watch" section.
-- **Gift shop:** Dashboard → Gift store → Add an item → paste the Amazon or Walmart product link (plus price and image link if you want) → Publish. Edit changes it later. It appears on the homepage shop and at `/shop` within a moment, with a "Buy on Amazon/Walmart" button. Clicks are counted.
+- **Gift shop:** Dashboard → Gift store → Add an item → paste the Amazon or Walmart product link plus its photo link (and price if you want) → Publish. The photo is linked, not stored, so it stops showing if the store removes it. Edit changes it later. It appears on the homepage shop and at `/shop` within a moment, with a "Buy on Amazon/Walmart" button. Clicks are counted.
+- **Shop question:** `/shop` asks "Which would you buy for him?". Totals show at the bottom of Dashboard → Gift store. The options are `SHOP_IDEAS` in `lib/content.ts`.
 
 ## Marketing setup
 

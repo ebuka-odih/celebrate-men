@@ -100,6 +100,12 @@ export const products = pgTable("products", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+/** Answers to the shop page's question. Totals only: nothing about who answered. */
+export const shopVotes = pgTable("shop_votes", {
+  idea: text("idea").primaryKey(), // an id from SHOP_IDEAS in lib/content.ts
+  votes: integer("votes").notNull().default(0),
+});
+
 export const activity = pgTable(
   "activity",
   {

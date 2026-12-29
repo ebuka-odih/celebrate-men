@@ -12,7 +12,7 @@ export function Footer() {
         <div className="top">
           <div>
             <Link className="mark" href="/"><Mark />Celebrate Men</Link>
-            <p className="about">Short, honest stories for every stage of a man&apos;s life.</p>
+            <p className="about">Short, honest stories about good men, and the people who should tell them.</p>
             <p className="about">Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
           </div>
           <div>

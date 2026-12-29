@@ -247,3 +247,7 @@ tr.off td { opacity: 0.6; }
 .claude-panel { margin-top: 16px; }
 .claude-panel > .muted { max-width: 70ch; margin-bottom: 18px; }
 .claude-panel .claude-form { max-width: 720px; }
+
+/* product photo in the store form */
+.photo-preview { width: 120px; height: 120px; object-fit: contain; background: var(--ink); border-radius: 10px; }
+.field small.photo-bad { color: #f2a99f; }
