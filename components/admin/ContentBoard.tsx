@@ -38,7 +38,7 @@ export function ContentBoard({
       <div className="a-head">
         <div>
           <h1>Content calendar</h1>
-          <p>One Reel per chapter each week, posted at 8am UK on Monday, Wednesday and Friday.</p>
+          <p>Three Reels a week at 8am UK: Monday Tell him, Wednesday Good men, Friday For him.</p>
         </div>
         {canEdit && (
           <div className="a-actions">

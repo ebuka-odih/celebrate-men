@@ -168,7 +168,6 @@ button { font: inherit; }
 .ch:last-child { border-right: 0; padding-right: 0; }
 .ch .age { font-family: var(--disp); font-stretch: 62%; font-weight: 900; font-size: clamp(64px, 7vw, 104px); line-height: 0.88; color: var(--c); white-space: nowrap; }
 .ch h3 { font-size: 30px; margin-top: 18px; }
-.ch .when { color: var(--dim); font-size: 15px; margin-top: 4px; }
 .ch p.d { color: var(--soft); margin-top: 16px; }
 .ch ul { list-style: none; padding: 0; margin: 22px 0 0; }
 .ch li { padding: 12px 0; border-top: 1px solid var(--rule); font-style: italic; }

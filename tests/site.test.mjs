@@ -175,10 +175,13 @@ test("MCP changes Reels, videos and the store, and the website shows it", async 
   const p = await c.call("add_product", { name: "Test leather journal", url: "https://www.amazon.com/dp/B000000000", price: "$24.99" });
   assert.equal(p.status, "draft");
   assert.ok(!(await (await fetch(`${BASE}/shop`)).text()).includes("Test leather journal"));
-  await c.call("set_product_status", { id: p.id, status: "live" });
+  const photo = "https://images.example.test/journal.jpg";
+  await c.call("update_product", { id: p.id, imageUrl: photo });
+  assert.equal((await c.call("set_product_status", { id: p.id, status: "live" })).status, "live");
   assert.equal((await c.call("update_product", { id: p.id, price: "$19.99" })).url, "https://www.amazon.com/dp/B000000000");
   const shop = await (await fetch(`${BASE}/shop`)).text();
   assert.ok(shop.includes("Test leather journal") && shop.includes("$19.99"));
+  assert.ok(shop.includes(`<img src="${photo}"`), "the photo is on the shop card");
   assert.ok(shop.includes(`/go/${p.id}`) && shop.includes("Buy on Amazon"));
   const buy = await fetch(`${BASE}/go/${p.id}`, { redirect: "manual" });
   assert.deepEqual([buy.status, buy.headers.get("location")], [302, "https://www.amazon.com/dp/B000000000"]);
@@ -272,7 +275,16 @@ test("The homepage and shop carry the \"Tell him\" message", async () => {
   assert.match(home, /<h1>He did more than anyone said\. Tell him\.<\/h1>/);
   assert.match(home, /<meta property="og:description" content="He did more than anyone said\. Tell him\."/);
   assert.match(home, /A gift is one way to tell him/);
+  assert.match(home, /Send this to <!-- -->your dad/);
+  for (const old of [/coming to save you/, /Your habits are/i, /not the same as weak/, /Where are you on the tape/]) assert.doesNotMatch(home, old);
   assert.match(await (await fetch(`${BASE}/shop`)).text(), /<h2>He did more than anyone said\. Tell him\.<\/h2>/);
+});
+
+test("The homepage shows the week's three slots, not a day and voice per age group", async () => {
+  const home = await (await fetch(BASE)).text();
+  const week = home.match(/<nav class="week"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  assert.deepEqual([...week.matchAll(/class="day">(\w+)<\/span><b>([^<]+)</g)].map((m) => [m[1], m[2]]), [["Mon", "Tell him"], ["Wed", "Good men"], ["Fri", "For him"]]);
+  assert.doesNotMatch(home, /in the voice of/);
 });
 
 test("The shop question counts real answers and the dashboard shows the totals", async () => {

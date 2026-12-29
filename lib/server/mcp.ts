@@ -15,7 +15,7 @@ import * as store from "@/lib/server/ops/store";
 import * as videos from "@/lib/server/ops/videos";
 import * as letters from "@/lib/server/ops/letters";
 import * as subscribers from "@/lib/server/ops/subscribers";
-import { CHAPTERS } from "@/lib/content";
+import { CHAPTERS, SLOTS } from "@/lib/content";
 import { isoDay } from "@/lib/format";
 import { siteUrl } from "@/lib/site";
 
@@ -28,7 +28,8 @@ import { siteUrl } from "@/lib/site";
 */
 
 const INSTRUCTIONS = `Tools for running the Celebrate Men website (${siteUrl()}).
-Life chapters: ${CHAPTERS.map((c) => `${c.id} = ${c.name}, ages ${c.from}-${c.to}, Reels on ${c.day}s`).join("; ")}.
+Life chapters: ${CHAPTERS.map((c) => `${c.id} = ${c.name}, ages ${c.from}-${c.to}`).join("; ")}.
+Reels go out at 8am UK: ${SLOTS.map((s) => `${s.day} = ${s.name} (${s.text})`).join("; ")}.
 Videos and published store items appear on the public website immediately. Store items start as drafts; publish only when the user asks.
 Letters: you can write drafts and send a test to the user. Only an owner can email the full list, using the dashboard.
 Confirm with the user before deleting anything. Deletions can't be undone.
@@ -54,7 +55,7 @@ const productFields = {
   url: z.string().describe("Amazon, Walmart or other product page, or a guide download. https:// link"),
   chapter: z.union([z.enum(CHAPTER_IDS), z.literal("")]).describe("Empty for any chapter"),
   price: z.string().describe('Shown as written, e.g. "$24.99"'),
-  imageUrl: z.string().describe("https:// link to a product photo"),
+  imageUrl: z.string().describe("https:// link to a product photo the owner may show. Never an image copied from Amazon: its partner rules forbid it"),
 };
 const optional = <T extends Record<string, z.ZodType>>(shape: T) =>
   Object.fromEntries(Object.entries(shape).map(([k, v]) => [k, v.optional()])) as { [K in keyof T]: z.ZodOptional<T[K]> };

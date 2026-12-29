@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AFFILIATE_NOTE, CHAPTERS, CHANNELS, PRODUCTS, FAQ } from "@/lib/content";
+import { AFFILIATE_NOTE, CHAPTERS, CHANNELS, PRODUCTS, FAQ, SLOTS } from "@/lib/content";
 import { homeData } from "@/lib/server/public";
 import { VideoCard } from "@/components/site/Videos";
 import { GiftGrid } from "@/components/site/GiftGrid";
@@ -25,11 +25,11 @@ export default async function Home() {
         <Hero />
 
         <nav className="week" aria-label="This week's Reels">
-          {CHAPTERS.map((c) => (
-            <a key={c.id} href="#chapters" style={{ ["--c" as string]: c.colour }}>
-              <span className="day">{c.day.slice(0, 3)}</span>
-              <b>{c.name}</b>
-              <span>8am UK, ages {c.from} to {c.to}</span>
+          {SLOTS.map((s) => (
+            <a key={s.day} href="#reels" style={{ ["--c" as string]: s.colour }}>
+              <span className="day">{s.day.slice(0, 3)}</span>
+              <b>{s.name}</b>
+              <span>{s.text}</span>
             </a>
           ))}
         </nav>
@@ -44,8 +44,8 @@ export default async function Home() {
               </p>
               <p>No lectures and no shouting. One small true thing at a time, and one line worth keeping. Then you tell him.</p>
               <div className="pull">
-                <div><b>1</b><span>lesson per Reel</span></div>
-                <div><b>3</b><span>voices: brother, peer, elder</span></div>
+                <div><b>1</b><span>true thing per Reel</span></div>
+                <div><b>3</b><span>Reels a week</span></div>
                 <div><b>0</b><span>lectures</span></div>
               </div>
             </div>
@@ -56,7 +56,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="sec-head">
               <h2>How a Reel works</h2>
-              <p>Every Reel follows the same five beats, so the lesson lands before the scroll moves on.</p>
+              <p>Every Reel follows the same five beats, so it lands before the scroll moves on.</p>
             </div>
             <Anatomy />
           </div>
@@ -65,15 +65,14 @@ export default async function Home() {
         <section className="band" id="chapters">
           <div className="wrap">
             <div className="sec-head">
-              <h2>Three chapters, three voices</h2>
-              <p>One Reel for each stage of a man&apos;s life every week, spoken the way that man needs to hear it.</p>
+              <h2>Three chapters of his life</h2>
+              <p>Whatever age he is, there is something he did that nobody mentioned. Start with one of these.</p>
             </div>
             <div className="chapters">
               {CHAPTERS.map((c) => (
                 <article className="ch" key={c.id} style={{ ["--c" as string]: c.colour }}>
                   <div className="age">{c.from}–{c.to}</div>
                   <h3>{c.name}</h3>
-                  <p className="when">{c.day}s at 8am UK, in the voice of {c.voice}</p>
                   <p className="d">{c.summary}</p>
                   <ul>
                     {c.lines.map((l) => <li key={l}>{l}</li>)}
@@ -91,7 +90,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="sec-head">
               <h2>Thirty-five seconds, one truth</h2>
-              <p>New Reels on Monday, Wednesday and Friday mornings. Each one ends with a name to send it to.</p>
+              <p>New Reels on Monday, Wednesday and Friday at 8am UK. Each one ends with a name to send it to.</p>
             </div>
             <ReelRail />
           </div>

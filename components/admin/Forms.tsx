@@ -135,7 +135,7 @@ export function ContentForm({
           <div className="field">
             <label htmlFor="c-chapter">Chapter</label>
             <select id="c-chapter" name="chapter" defaultValue={item.chapter ?? "beginning"}>
-              {CHAPTERS.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.day}s)</option>)}
+              {CHAPTERS.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
           <div className="field">
@@ -259,7 +259,7 @@ export function ProductForm({ action, item, onDone }: { action: Action; item?: P
         <div className="field">
           <label htmlFor="p-img">Image link (optional)</label>
           <input id="p-img" name="imageUrl" type="url" defaultValue={item?.imageUrl ?? ""} placeholder="https://…jpg" />
-          <small>Right-click the product photo on Amazon or Walmart → Copy image address.</small>
+          <small>Use a photo you have permission to show. Don&apos;t copy photos from Amazon: its partner rules don&apos;t allow it.</small>
         </div>
       </div>
       <div className="field">
